@@ -104,13 +104,14 @@ namespace MistPrintCore.Helpers
                 Locals.FanToSet = 255;
             Locals.CurrentStatus.Status = Enums.Enums.DeviceJobStatus.FAN;
         }
+        public static void SetCommand(string cmd)
+        {
+            Locals.ManualCommand = cmd;
+            Locals.CurrentStatus.Status = Enums.Enums.DeviceJobStatus.COMMAND;
+        }
         public static void SetZero()
         {
             Locals.CurrentStatus.Status = Enums.Enums.DeviceJobStatus.ZERO;
-        }
-        public static void SetDebug()
-        {
-            Locals.CurrentStatus.Status = Enums.Enums.DeviceJobStatus.DEBUG;
         }
     }
 }

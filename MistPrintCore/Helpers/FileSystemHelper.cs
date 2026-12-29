@@ -23,7 +23,7 @@ namespace MistPrintCore.Helpers
                     Path = "/",
                     Directories = new List<FileSystem.Directory>()
                 };
-                ProcessDirectory(Locals.FileDir, Locals.FileRoot);                
+                ProcessDirectory(Locals.FileDir, Locals.FileRoot);
             }
             catch (Exception ex)
             {
@@ -34,8 +34,8 @@ namespace MistPrintCore.Helpers
         {
             List<FileSystem.File> files = new List<FileSystem.File>();
             foreach (var file in Directory.GetFiles(path))
-            { 
-                FileInfo fileInfo = new FileInfo(file); 
+            {
+                FileInfo fileInfo = new FileInfo(file);
                 files.Add(new FileSystem.File()
                 {
                     Name = fileInfo.Name,
@@ -79,9 +79,9 @@ namespace MistPrintCore.Helpers
                         {
                             string timePart = line.Split(':').Last();
                             decimal seconds;
-                            if(decimal.TryParse(timePart, out seconds))
+                            if (decimal.TryParse(timePart, out seconds))
                                 Locals.CurrentStatus.TotalSecondsGc = seconds;
-                            else if(decimal.TryParse(timePart.Replace('.',','), out seconds))
+                            else if (decimal.TryParse(timePart.Replace('.', ','), out seconds))
                                 Locals.CurrentStatus.TotalSecondsGc = seconds;
 
                             lines.Add(line);
@@ -90,6 +90,10 @@ namespace MistPrintCore.Helpers
                             lines.Add(line);
                         else
                             continue;
+                    }
+                    else if(line.Contains("E-."))
+                    {
+                        lines.Add(line.Replace("E-.", "E-0."));
                     }
                     else if (line.Trim() == "M105")
                         continue;
@@ -138,7 +142,7 @@ namespace MistPrintCore.Helpers
         {
             string name = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".txt";
             string path = Path.Combine(Locals.CriticalLogPath, name);
-            using (StreamWriter writer = new StreamWriter(path)) 
+            using (StreamWriter writer = new StreamWriter(path))
             {
                 foreach (var log in data)
                 {
@@ -146,6 +150,12 @@ namespace MistPrintCore.Helpers
                 }
                 writer.Close();
             }
+        }
+        public static string SaveSetTempFirm(byte[] data)
+        {
+            string path = @"C:\temp\firmware.bin";
+            File.WriteAllBytes(path, data);
+            return path;
         }
     }
 }

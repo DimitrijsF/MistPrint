@@ -25,7 +25,7 @@ namespace ApiForms
         public string Status { get; set; } = "Disconnected";
         [JsonProperty("last_active")]
         public int LastResponse { get; set; }
-        [JsonProperty("current_layer")]
+        [JsonProperty("layers_done")]
         public int CurrentLayer { get; set; }
         [JsonProperty("total_layers")]
         public int TotalLayers { get; set; }
@@ -39,5 +39,10 @@ namespace ApiForms
         public string SpentTimeReal { get; set; }
         [JsonProperty("remaining_time")]
         public string RemainingTimeString { get; set; }
+        [JsonProperty("heap")]
+        public long Heap { get; set; }
+        [JsonProperty("client_response")]
+        public string InnerResponse { get; set; }
+        public string CommandResponse { get; set; }
     }
 }

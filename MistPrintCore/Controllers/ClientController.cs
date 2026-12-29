@@ -181,7 +181,7 @@ namespace MistPrintCore.Controllers
                     return Ok();
                 }
                 else
-                    return BadRequest("Invalid speed value.");
+                    return BadRequest("Invalid fan speed value.");
             }
             catch (Exception ex)
             {
@@ -204,18 +204,38 @@ namespace MistPrintCore.Controllers
                 return InternalServerError(ex);
             }
         }
-        [HttpGet]
-        [Route("set_debug")]
-        public IHttpActionResult SetDebug()
+        [HttpPost]
+        [Route("set_cmd")]
+        public IHttpActionResult SetCommand([FromBody] RequestData data)
         {
             try
             {
-                Locals.Core.SetDebug();
+                if (Locals.LastCommand == "COMMAND")
+                    Locals.LastCommand = string.Empty;
+                Locals.CurrentStatus.ReponseForClient = string.Empty;
+                Locals.CommandSendFlag = true;
+                Locals.Core.SetCommand(data.Data);
                 return Ok();
             }
             catch (Exception ex)
             {
-                Locals.MainLogger.WriteLog("Client set all zeros error: " + ex.Message, LoggerForServices.Logger.LogType.ERROR);
+                Locals.MainLogger.WriteLog("Client set manual command error: " + ex.Message, LoggerForServices.Logger.LogType.ERROR);
+                return InternalServerError(ex);
+            }
+        }
+        [HttpPost]
+        [Route("set_update")]
+        public IHttpActionResult SetUpdate([FromBody] RequestData data)
+        {
+            try
+            {
+                Locals.FirmawarePath = FileSystemHelper.SaveSetTempFirm(data.Bytes);
+                Locals.CurrentStatus.Status = Enums.Enums.DeviceJobStatus.UPDATE;           
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                Locals.MainLogger.WriteLog("Client set manual command error: " + ex.Message, LoggerForServices.Logger.LogType.ERROR);
                 return InternalServerError(ex);
             }
         }

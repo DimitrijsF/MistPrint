@@ -12,6 +12,7 @@ namespace MistPrintCore.Helpers
     public static class StatusHelper
     {
         private static Timer RealTimer { get; set; } = null;
+        private static bool wasBusy { get; set; } = false;
         public static void UpdateStatusFromESP(PrinterStatus data)
         {
             CurrentStatus.NozzleTemp = data.NozzleTemp;
@@ -19,23 +20,38 @@ namespace MistPrintCore.Helpers
             CurrentStatus.TargetNozzleTemp = data.TargetNozzleTemp;
             CurrentStatus.TargetBedTemp = data.TargetBedTemp;
             CurrentStatus.LastBeat = DateTime.Now;
-            CurrentStatus.LayersDone = data.CurrentLayer;
             CurrentStatus.EspTemp = data.EspTemp;
             CurrentStatus.SpentSecondsGc = data.Time;
-            
+            CurrentStatus.Heap = data.Heap;
+            CurrentStatus.CommandBusy = data.Busy;
+            CurrentStatus.CommandResponse = data.Response;
+
+            if (CurrentStatus.Status == Enums.Enums.DeviceJobStatus.COMMAND)
+            {
+                if (CurrentStatus.CommandBusy)
+                    wasBusy = true;
+                else if (!CurrentStatus.CommandBusy && (wasBusy || !string.IsNullOrEmpty(CurrentStatus.CommandResponse)) && !CommandSendFlag)
+                {
+                    CurrentStatus.Status = Enums.Enums.DeviceJobStatus.Idle;
+                    wasBusy = false;
+                    CurrentStatus.ReponseForClient = CurrentStatus.CommandResponse;
+                }
+                CommandSendFlag = false;
+            }
             if (CurrentStatus.Status == Enums.Enums.DeviceJobStatus.Offline)
             {
                 CurrentStatus.Status = Enums.Enums.DeviceJobStatus.Idle;
             }
-            if (CurrentStatus.Status == Enums.Enums.DeviceJobStatus.Printing)
+            if (CurrentStatus.Status == Enums.Enums.DeviceJobStatus.Printing && CurrentStatus.LayersDone != data.CurrentLayer)
             {
+                CurrentStatus.LayersDone = data.CurrentLayer;
                 if (CurrentStatus.LastLayersTimes.Count >= 5)
                     CurrentStatus.LastLayersTimes.Remove(0);
                 if (CurrentStatus.LastLayerDoneTime.HasValue)
                     CurrentStatus.LastLayersTimes.Add((DateTime.Now - CurrentStatus.LastLayerDoneTime.Value).TotalSeconds);
                 CurrentStatus.LastLayerDoneTime = DateTime.Now;
-                CalculateEstimateData();
             }
+            CalculateEstimateData();
         }
 
         public static void StartRealTimer()

@@ -56,7 +56,7 @@ namespace MistPrintCore.Controllers
                         LastCommand = "UPDATE";
                         return new HttpResponseMessage(HttpStatusCode.OK)
                         {
-                            Content = new StringContent("UPDATE", Encoding.UTF8, "text /plain")
+                            Content = new StringContent("UPDATE", Encoding.UTF8, "text/plain")
                         };
                     case Enums.Enums.DeviceJobStatus.BED:
                         CurrentStatus.Status = Enums.Enums.DeviceJobStatus.Idle;
@@ -86,13 +86,13 @@ namespace MistPrintCore.Controllers
                         {
                             Content = new StringContent("ZERO", Encoding.UTF8, "text/plain")
                         };
-                    case Enums.Enums.DeviceJobStatus.DEBUG:
-                        if (LastCommand != "DEBUG")
+                    case Enums.Enums.DeviceJobStatus.COMMAND:
+                        if (LastCommand != "COMMAND")
                         {
-                            LastCommand = "DEBUG";
+                            LastCommand = "COMMAND";
                             return new HttpResponseMessage(HttpStatusCode.OK)
                             {
-                                Content = new StringContent("DEBUG", Encoding.UTF8, "text/plain")
+                                Content = new StringContent("COMMAND=" + ManualCommand, Encoding.UTF8, "text/plain")
                             };
                         }
                         break;
@@ -208,6 +208,7 @@ namespace MistPrintCore.Controllers
         {
             try
             {
+
                 if (data != null && data.Length > 0)
                 {
                     FileSystemHelper.SaveCriticalLogs(data.ToList());

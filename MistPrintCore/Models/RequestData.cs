@@ -8,5 +8,7 @@ namespace MistPrintCore.Models
     {
         [JsonProperty("data")]
         public string Data { get; set; }
+        [JsonProperty("bytes")]
+        public byte[] Bytes { get; set; }
     }
 }

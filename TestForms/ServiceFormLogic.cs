@@ -19,7 +19,7 @@ namespace FormService
         public ServiceForm form { get; set; }
         public TreeView fileTree { get; set; }
         Thread statusTread { get; set; }
-        public bool _running = false;
+        public bool _running { get; set; } = false;
         public Core core { get; set; }
         public ServiceFormLogic(ServiceForm form, TreeView fileTree)
         {

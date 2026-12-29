@@ -4,6 +4,7 @@ using MistPrintCore.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using static MistPrintCore.Enums.Enums;
@@ -15,7 +16,7 @@ namespace MistPrintCore
     {
         #region constants
         public const string FileDir = @"C:\MistPrint\Files\";
-        public const int StartLineCount = 900;
+        public const int StartLineCount = 1000;
         public const int LinePullCount = 250;
         #endregion
         public static Core Core { get; set; } = new Core();
@@ -29,6 +30,8 @@ namespace MistPrintCore
         public static int BedToSet { get; set; } = -1;
         public static int NozzleToSet { get; set; } = -1;
         public static int FanToSet { get; set; } = -1;
+        public static string ManualCommand { get; set; } = string.Empty;
+        public static bool CommandSendFlag { get; set; }
         public static OverallStatus CurrentStatus { get; set; } = new OverallStatus
         {
             NozzleTemp = 0,
@@ -45,7 +48,7 @@ namespace MistPrintCore
             ErrorMessage = string.Empty,
             TimeCoeficient = 1,
             LastLayersTimes = new List<double>(),
-            LastLayerDoneTime = null
+            LastLayerDoneTime = null,
         };
         public static Directory FileRoot { get; set; } = new Directory() 
         { 

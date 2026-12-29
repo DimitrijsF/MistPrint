@@ -20,5 +20,11 @@ namespace MistPrintCore.Models
         public float Time { get; set; }
         [JsonProperty("esp_temp")]
         public decimal EspTemp { get; set; }
+        [JsonProperty("heap")]
+        public long Heap { get; set; }
+        [JsonProperty("busy")]
+        public bool Busy { get; set; }
+        [JsonProperty("response")]
+        public string Response { get; set; }
     }
 }

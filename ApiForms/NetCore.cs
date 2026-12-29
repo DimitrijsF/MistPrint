@@ -1,5 +1,6 @@
 ﻿using MistPrintCore.Models;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -10,15 +11,8 @@ namespace ApiForms
 {
     public class NetCore
     {
-        private const string localUrl = "http://192.168.0.191:8089/api/client/"; //local
-        private const string remoteUrl = "http://192.168.0.152:8089/api/client/"; //remote
-        private bool UserDebug { get; set; } = false;
-        private string baseUrl { 
-            get
-            {
-                return UserDebug ? localUrl : remoteUrl;
-            }
-        }
+        private const string baseUrl = "http://192.168.0.152:8089/api/client/";
+        //private const string baseUrl = "http://192.168.0.191:8089/api/client/";
         HttpClient apiClient = new HttpClient();
         HttpClient statusClient = new HttpClient();
         private async Task<T> DoRequest<T>(string url, HttpClient client, object payload = null)
@@ -83,10 +77,15 @@ namespace ApiForms
         {
             await DoRequest<string>("set_zeros", apiClient);
         }
-        public async Task SetDebug()
+        public async Task SendManualCmd(string command)
         {
-            UserDebug = !UserDebug;
-            await DoRequest<string>("set_debug", apiClient);
+            RequestData payload = new RequestData() { Data = command };
+            await DoRequest<string>("set_cmd", apiClient, payload);
+        }
+        public async Task SendFirmware(byte[] data)
+        {
+            RequestData payload = new RequestData() { Bytes = data };
+            await DoRequest<string>("set_update", apiClient, payload);
         }
     }
 }

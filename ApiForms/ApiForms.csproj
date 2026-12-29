@@ -60,9 +60,11 @@
     </Compile>
     <Compile Include="ApiClientFormLogic.cs" />
     <Compile Include="ClientStatus.cs" />
+    <Compile Include="CommandQueue.cs" />
     <Compile Include="NetCore.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="GCodeStatics.cs" />
     <EmbeddedResource Include="ApiClientForm.resx">
       <DependentUpon>ApiClientForm.cs</DependentUpon>
     </EmbeddedResource>

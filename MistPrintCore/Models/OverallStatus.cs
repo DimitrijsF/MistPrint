@@ -21,7 +21,8 @@ namespace MistPrintCore.Models
         public decimal EspTempToClient { get { return Math.Round(EspTemp, 2, MidpointRounding.AwayFromZero); } } 
         [JsonIgnore]
         public decimal EspTemp { get; set; }
-
+        [JsonProperty("heap")]
+        public long Heap { get; set; }
 
         [JsonIgnore]
         public DeviceJobStatus Status { get; set; }
@@ -153,5 +154,11 @@ namespace MistPrintCore.Models
                 }
             }
         }
+        [JsonProperty("command_busy")]
+        public bool CommandBusy { get; set; }
+        [JsonProperty("command_response")]
+        public string CommandResponse { get; set; }
+        [JsonProperty("client_response")]
+        public string ReponseForClient { get; set; }
     }
 }

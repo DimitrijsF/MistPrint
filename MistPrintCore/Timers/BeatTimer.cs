@@ -12,7 +12,7 @@ namespace MistPrintCore.Timers
 {
     public class BeatTimer
     {
-        const int BeatIntervalSeconds = 15;
+        const int BeatIntervalSeconds = 60;
         private static Timer timer;
         public static void ProcessDelay()
         {

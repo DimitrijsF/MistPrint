@@ -24,7 +24,7 @@ namespace MistPrintCore.Enums
             NOZZLE,
             ZERO,
             FAN,
-            DEBUG
+            COMMAND
         }
     }
 }

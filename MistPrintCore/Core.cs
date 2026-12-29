@@ -54,9 +54,9 @@ namespace MistPrintCore
         {
             PrintHelper.SetZero();
         }
-        public void SetDebug()
+        public void SetCommand(string command)
         {
-            PrintHelper.SetDebug();
+            PrintHelper.SetCommand(command);
         }
         public void ProcessDeviceDisconnect()
         {
